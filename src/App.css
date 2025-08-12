@@ -1,38 +1,192 @@
-.App {
-  text-align: center;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    background-color: #1d364f;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.to-do-list {
+    max-width: 45rem;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: #F8EFBF;
+    border-radius: .75rem;
+    box-shadow: 0 .375rem 1.25rem rgba(0, 0, 0, 0.15);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.to-do-list h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: #1d364f;
+    font-weight: bold;
 }
 
-.App-link {
-  color: #61dafb;
+.to-do-list div {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1.875rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+input[type="text"] {
+    width: 90%;
+    padding: 0.85rem;
+    font-size: 1.125rem;
+    border: .0625rem solid #1d364f; 
+    border-radius: .5rem;
+    outline: none;
+    background-color: #ffecac04;
+    color: #1d364f;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+    border-color: #1d364f; /* Calming blue for focus */
+}
+
+.add-button {
+    padding: 1rem;
+    font-size: 1.125rem;
+    background-color:#1d364f;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 3.5rem; 
+    height: 3.5rem; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-button:hover {
+    background-color: #f6ebb1;
+    color: #1d364f;
+    font-weight: 700;
+}
+
+
+li {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    background-color: #2C3E50; 
+    border: .0625rem solid #566573; 
+    border-radius: .5rem;
+    transition: background-color 0.3s ease;
+}
+
+li:hover {
+    background-color: #1F2A39; /* Subtle hover effect */
+}
+
+
+.text {
+    font-size: 1.125rem;
+    margin-right: 1rem;
+    flex: 1;
+    display: inline-block;
+    color: #ECEFF1; 
+}
+
+input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+}
+
+button {
+    padding: 1rem;
+    font-size: 1.125rem;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 3rem; 
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-button {
+    background-color: #d11f0b; 
+}
+
+.move-button {
+    background-color: transparent;
+}
+
+.delete-button:hover {
+    background-color: transparent;
+}
+
+.move-button:hover {
+    background-color: #f6ebb1; 
+}
+
+
+li.completed .text {
+    text-decoration: line-through;
+    color: #BDC3C7; 
+}
+
+input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+    appearance: none;
+    background-color: #f6ebb1;
+    border: .125rem solid #1d364f; 
+    border-radius: 50%; 
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+input[type="checkbox"] {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    appearance: none; 
+    background-color: #f6ebb1;
+    border: .125rem solid #1d364f; 
+    border-radius: 50%; 
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+input[type="checkbox"]:checked {
+    width: 2rem;
+    height: 2rem;
+    background-color: #1d364f; 
+    border-color: #F8EFBF;
+}
+
+
+input[type="checkbox"]:checked::after {
+    content: "✔"; 
+    font-size: 1rem;
+    text-align: center;
+    line-height: 1.25rem;
+    color: #F8EFBF; 
 }
